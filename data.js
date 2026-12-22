@@ -9,19 +9,21 @@ const SITE_DATA = {
   // ---- 1. Profile -------------------------------------------------
   profile: {
     name: "Aayush Kumar Jha",
-    tagline: "B.Tech, Mathematics & Computing — IIT Dharwad · CGPA 9.48",
+    tagline: "B.Tech, Mathematics & Computing — IIT Dharwad · CGPA 9.26",
     location: "Dharwad, Karnataka · Home: Bokaro Steel City, India",
     photo: "profile.jpg",
     abstract:
       "I'm a pre-final year B.Tech student in Mathematics and Computing at IIT " +
       "Dharwad, fascinated by the mathematics underneath machine learning and AI. " +
       "I've co-authored research on quantum-secured networking presented at IEEE " +
-      "HiPC 2025, and I currently build end-to-end ML systems spanning computer " +
-      "vision, low-resource NLP, and satellite image super-resolution — alongside " +
-      "strengthening my core CS fundamentals in computer architecture and " +
-      "operating systems.",
+      "HiPC 2025, and I currently do undergraduate research in multilingual NLP " +
+      "(multi-teacher knowledge distillation for legal retrieval, and low-resource " +
+      "machine translation), speech and audio systems (a self-improving speech " +
+      "captioner and TTS built for Inter IIT Tech Meet 15.0), and computer vision " +
+      "work like satellite image super-resolution — while strengthening my core CS " +
+      "fundamentals in computer architecture and operating systems.",
     // Optional — link to a PDF resume. Leave as "" to hide the button.
-    resumeUrl: "Aayush_Kumar_Jha_Resume.pdf",
+    resumeUrl: "Resume_Research.pdf",
   },
 
   // ---- 2. Contact links --------------------------------------------
@@ -38,30 +40,39 @@ const SITE_DATA = {
   skillGroups: [
     {
       group: "Languages",
-      items: ["Java", "C", "Python", "Bash"],
+      items: ["Python", "Java", "C", "Bash", "LaTeX"],
     },
     {
-      group: "CS Fundamentals",
-      items: ["Computer Architecture", "Operating Systems", "Data Structures & Algorithms", "OOPs", "Graph Theory"],
+      group: "ML / DL & Research Frameworks",
+      items: ["PyTorch", "TensorFlow", "Sentence Transformers", "Hugging Face (Transformers, PEFT)", "OpenCV", "Scikit-learn", "NumPy", "Pandas", "Matplotlib", "FastAPI"],
     },
     {
-      group: "AI / ML",
-      items: ["Machine Learning", "Deep Learning", "Natural Language Processing"],
+      group: "Core Domains",
+      items: ["Deep Learning", "Natural Language Processing", "Computer Vision", "Computer Architecture", "Operating Systems", "Post-Quantum Cryptography", "Data Structures & Algorithms", "Graph Theory"],
     },
     {
-      group: "Tools & Tech",
-      items: ["Git", "Docker", "VS Code", "LLM API Integration", "LaTeX"],
+      group: "Tools",
+      items: ["Git", "Docker", "Linux / WSL", "VS Code"],
     },
   ],
 
   // ---- 4. Projects --------------------------------------------------
   // status: "active" | "complete"
   projects: [
-     {
+    {
+      title: "RECAP: Self-Improving Speech Captioner & TTS (Inter IIT Tech Meet 15.0)",
+      domain: "Speech & Audio",
+      status: "complete",
+      description: "Team 7532, Rime problem statement at Inter IIT Tech Meet 15.0. Co-built a closed loop where a captioner (Qwen3-Omni-30B + LoRA) labels real Hindi and Tamil speech and a TTS model (Indic Parler-TTS) renders its captions, with a fixed signal-measurement judge splitting each error into captioner and generator parts. Reward-aware preference optimization (RPO) raised captioner score on real speech by +0.16 (Hindi) and +0.28 (Tamil) and cut TTS attribute errors by 58%, the only method that lowered both errors and CER. Added rule- and DSP-based inference steps and 95% CI checkpoint gating; blind listeners rated naturalness 1.48→1.89 (Hindi) and 1.52→2.22 (Tamil) on a 0–3 scale.",
+      stack: ["PyTorch", "vLLM", "Qwen3-Omni-30B-A3B", "Indic Parler-TTS", "LoRA", "Preference Optimization", "DSP"],
+      github: "https://github.com/AKJ-071006-IITDH/RECAP",
+      demo: "",
+    },
+    {
       title: "Multilingual Legal Article Retrieval via Multi-Teacher Knowledge Distillation",
       domain: "Research",
       status: "active",
-      description: "Academic research project at IIT Dharwad: a multi-teacher knowledge distillation framework that compresses six language-specific legal retrievers (Dutch, English, Finnish, French, Italian, Spanish) into a single multilingual mBERT student for statutory article retrieval over a 27,942-article corpus. Re-engineered the distillation pipeline with gradient caching and length-bucketed batching, cutting peak GPU memory from 140+ GB to 24 GB and step time from 5 minutes to 4 seconds on an NVIDIA H200. Benchmarked six baselines (MILCO, MIMO, Relational KD, Kendall's τ KD, ColBERT, jina-embeddings-v4); the student retains ~97% of the teachers' Recall@500 with one model instead of six.",
+      description: "Undergraduate research at IIT Dharwad: a multi-teacher distillation framework compressing six language-specific legal retrievers (Dutch, English, Finnish, French, Italian, Spanish) into a single multilingual mBERT student over a 27,942-article corpus. Re-engineered the pipeline with gradient caching and length-bucketed batching, cutting peak VRAM from 140 GB to 24 GB and step time from 5 min to 4 sec on an NVIDIA H200. Benchmarked six baselines (MILCO, MIMO, Relational KD, Kendall's τ KD, ColBERT, jina-embeddings-v4); the student retains ~97% of the teachers' Recall@500 using one model instead of six.",
       stack: ["PyTorch", "Sentence-Transformers", "mBERT", "Knowledge Distillation"],
       github: "",
       demo: "",
@@ -69,9 +80,9 @@ const SITE_DATA = {
     {
       title: "Satellite Imagery Super-Resolution (SIH 2026)",
       domain: "Machine Learning",
-      status: "active",
-      description: "End-to-end 4x super-resolution pipeline for 4-channel (RGB+NIR) Sentinel-2 satellite imagery, using a custom 12-block RRDBNet and PatchGAN discriminator. Eliminated adversarial mode collapse via ESRGAN-style weight interpolation, reaching 36.94 dB PSNR / 0.867 SSIM, and deployed the model through a FastAPI backend with an interactive dashboard.",
-      stack: ["Python", "PyTorch", "FastAPI", "OpenCV", "SQLite"],
+      status: "complete",
+      description: "End-to-end 4× super-resolution pipeline for 4-band (RGB+NIR) Sentinel-2 imagery across 54 tiles (9 Indian regions, 6 seasons), using Wald-protocol pairs and a 6.2M-parameter CBAM-RRDBNet trained with an NDVI-preserving loss. Disjoint regional splits eliminate train/test leakage; reaches 37.73 dB PSNR, 0.889 SSIM and 2.87° SAM (+3.96 dB and 47% lower spectral error than bicubic) on 408 test crops, while a discriminator-throttled, EMA-stabilized PatchGAN variant cuts LPIPS by 72%. Adds MC-Dropout uncertainty maps and a FastAPI + SQLite dashboard with an LR/SR/GT split-viewer, running at 0.17 s per 100 km² on a 6 GB GPU.",
+      stack: ["Python", "PyTorch", "FastAPI", "SQLite", "Sentinel Hub API"],
       github: "https://github.com/AKJ-071006-IITDH/SIH26142-satellite-SR",
       demo: "",
     },
@@ -86,10 +97,10 @@ const SITE_DATA = {
     },
     {
       title: "Low-Resource NMT: English ↔ Manipuri",
-      domain: "NLP",
-      status: "active",
-      description: "Fine-tuned IndicTrans2 and Sarvam models (1.1B/4.3B parameters) for Manipuri using LoRA/DoRA, reaching 51.55 BLEU. Built a full pipeline for data quality analysis, splitting, and multi-metric evaluation, plus back-translation augmentation that expanded training data ~2.8x, and compared Seq2Seq vs CausalLM architectures on an RTX 6000 Ada GPU.",
-      stack: ["Python", "PyTorch", "LoRA/DoRA"],
+      domain: "Research",
+      status: "complete",
+      description: "Undergraduate research at IIT Dharwad: fine-tuned 1.1B and 4.3B parameter multilingual models (IndicTrans2, Sarvam) for low-resource English–Manipuri translation using LoRA and DoRA adapters on an RTX 6000 Ada GPU, achieving 51.55 BLEU. Built an end-to-end experimentation pipeline covering corpus deduplication, leakage-free splitting, and multi-metric evaluation (sacreBLEU, chrF++), scaled the training corpus ~2.8× via iterative back-translation, and ran ablations on Seq2Seq vs. CausalLM architectures.",
+      stack: ["PyTorch", "Hugging Face PEFT", "IndicTrans2", "Sarvam"],
       github: "",
       demo: "",
     },
@@ -123,7 +134,7 @@ const SITE_DATA = {
     {
       title: "Data_Structures_and_Algorithms_Codebase_Java",
       domain: "DSA",
-      status: "complete",
+      status: "active",
       description: "A complete, self-authored repository of fundamental and advanced data structure and algorithm implementations, written entirely in Java.",
       stack: ["Java"],
       github: "https://github.com/AKJ-071006-IITDH/Data_Structures_and_Algorithms_Codebase_Java",
@@ -148,18 +159,25 @@ const SITE_DATA = {
   // ---- 5. Experience (shown as a timeline) --------------------------
   experience: [
     {
+      role: "Contingent Member",
+      org: "Inter IIT Tech Meet 15.0, IIT Dharwad Contingent",
+      period: "Dec 2026",
+      location: "IIT Guwahati, Assam",
+      description: "Rime high-prep problem statement, Track 2; co-presented results to the judges.",
+    },
+    {
       role: "Student Mentor",
       org: "Student Mentorship Program, IIT Dharwad",
       period: "Jul 2025 — May 2026",
       location: "Dharwad",
-      description: "Provided academic guidance to first-year students and conducted regular group sessions to help them transition to college life.",
+      description: "Mentored incoming first-year undergraduates in foundational mathematics, programming, and academic transition, including regular group sessions.",
     },
     {
       role: "Member — Software & Mechanical Team",
       org: "Robotics Club, IIT Dharwad",
       period: "Sep 2024 — May 2026",
       location: "Dharwad",
-      description: "Collaborating with a multidisciplinary team to design a SLAM (Simultaneous Localization and Mapping) robot, contributing to both software and mechanical design for autonomous navigation.",
+      description: "Developed ROS-based autonomous navigation and SLAM (Simultaneous Localization and Mapping) modules alongside mechanical prototyping for mobile robotics.",
     },
   ],
 
@@ -167,13 +185,14 @@ const SITE_DATA = {
   education: [
     {
       school: "Indian Institute of Technology, Dharwad",
-      degree: "B.Tech, Mathematics and Computing — CGPA 9.48",
+      degree: "B.Tech, Mathematics and Computing — CGPA 9.26/10",
       period: "Aug 2024 — Jul 2028",
+      description: "Coursework: Machine Learning, Deep Learning, AI, NLP, Data Structures & Algorithms, Linear Algebra, Probability Theory & Data Analysis, Stochastic Processes, Graph Theory, Computer Architecture, Operating Systems.",
     },
     {
       school: "St. Xavier's School, Bokaro",
       degree: "",
-      period: "",
+      period: "2011-2024",
     },
   ],
 
@@ -184,7 +203,7 @@ const SITE_DATA = {
       role: "Co-Author",
       venue: "32nd IEEE International Conference on High Performance Computing, Data, and Analytics (HiPC 2025)",
       period: "Sep — Dec 2025",
-      description: "Collaborated with FutureG Labs, IIT Dharwad on quantum-secured networking within O-RAN architectures. Presented findings via a poster presentation to international domain experts in Hyderabad.",
+      description: "Investigated quantum-resilient communication protocols and Post-Quantum Cryptography (PQC) / QKD integration within O-RAN architectures alongside FutureG Labs at IIT Dharwad. Modeled cryptographic vulnerability timelines against quantum cryptanalysis and presented peer-reviewed findings as a poster at HiPC 2025 in Hyderabad.",
       url: "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11459252",
     },
 
@@ -204,7 +223,8 @@ const SITE_DATA = {
 
   // ---- 8. Achievements --------------------------------------------------
   achievements: [
-    "Maintained a 9.48 CGPA in the Mathematics and Computing department at IIT Dharwad.",
+    "Represented IIT Dharwad at Inter IIT Tech Meet 15.0 (Rime high-prep PS, Track 2) and co-presented results to the judges.",
+    "Maintained a 9.26 CGPA in the Mathematics and Computing department at IIT Dharwad.",
     "Built and shipped an autonomous agent at the Nasiko AI Agent Buildathon.",
 
     // Add a new one anytime — just add another quoted line above, separated by a comma.
